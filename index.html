@@ -5,12 +5,17 @@
 <title>ฟิตตะลุยไทย</title>
 <meta name="description" content="เกมวิ่งกระโดดเที่ยวไทย 5 ด่าน เก็บผลไม้ หลบของทอดของหวาน">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ฟิตตะลุยไทย">
+<meta name="theme-color" content="#0a4657">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%}
-body{margin:0;color-scheme:light;background:#0a4657;color:#0b3442;font:400 16px/1.5 Mitr,'Noto Sans Thai','Sukhumvit Set',Thonburi,'Leelawadee UI',sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+html{height:100%;background:#0a4657}
+body{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;margin:0;color-scheme:light;background:#0a4657;color:#0b3442;font:400 16px/1.5 Mitr,'Noto Sans Thai','Sukhumvit Set',Thonburi,'Leelawadee UI',sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 main{position:relative;flex:1;min-height:0;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 button{font:inherit;font-weight:500;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
@@ -33,6 +38,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 #keys{color:#fffdf4;background:#0b3442;border-radius:99px;padding:4px 14px;font-size:14px;display:inline-block;margin-top:12px}
 .go{background:#ff6a1f;color:#fff;font-size:22px;font-weight:600;min-height:56px;padding:8px 38px;border-radius:99px;box-shadow:0 5px 0 #b83f07;text-shadow:0 1px 0 #b83f07}
 .go:active{transform:translateY(4px);box-shadow:0 1px 0 #b83f07}
+#starts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.go.wide{background:#fffdf4;color:#0b3442;text-shadow:none;box-shadow:0 5px 0 #0b344288;padding-inline:26px;display:flex;align-items:center;gap:9px}
+.wide svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .alt{background:#d9eff0;min-height:48px;padding:6px 24px;border-radius:99px}
 #panel{position:absolute;inset:0;background:#0b3442b8;display:grid;place-items:center;padding:12px;overflow:auto}
 #card{background:#fffdf4;border-radius:22px;padding:20px 24px;width:min(420px,100%);text-align:center;box-shadow:0 6px 0 #06242f}
@@ -51,7 +59,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 #jump{width:104px;height:104px;background:#ff6a1f;color:#fff;font-size:20px;font-weight:600;box-shadow:0 6px 0 #b83f07;touch-action:none}
 #dir i.on,#jump.on{transform:translateY(4px);box-shadow:none;filter:brightness(.9)}
 @media(orientation:landscape){.touch #pad{position:absolute;left:0;right:0;bottom:0;height:auto;background:none;border:0;pointer-events:none;opacity:.78}.touch #pad>*{pointer-events:auto}.touch #dir{background:#0a465788}.touch #dir i{width:66px;height:66px}.touch #jump{width:86px;height:86px;font-size:17px}.idle #pad{display:none!important}}
-@media(max-height:420px){#title{padding-block:10px}#title p{font-size:14px}#title h1{font-size:40px}#lv{margin-bottom:6px;flex-wrap:nowrap}#lv button{padding:3px 10px;font-size:14px}#keys{display:none}.go{min-height:48px;font-size:19px}#card{padding:12px 20px}#card h2{font-size:24px}#stars svg{width:38px;height:38px}}
+@media(max-height:420px){#title{padding-block:10px}#title p{font-size:14px}#title h1{font-size:40px}#lv{margin-bottom:6px;flex-wrap:nowrap}#lv button{padding:3px 10px;font-size:14px}#keys{display:none}.go{min-height:48px;font-size:19px;padding-inline:24px}#card{padding:12px 20px}#card h2{font-size:24px}#stars svg{width:38px;height:38px}}
 </style>
 </head>
 <body class="idle">
@@ -61,7 +69,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 <div id="stats"><span id="hp" role="img" aria-label="หัวใจ"></span><span><svg viewBox="0 0 20 20"><path d="M10 5C4 2 1 7 2 12s5 7 8 5c3 2 7 0 8-5S16 2 10 5z" fill="#ff8a1f"/><path d="M10 5q0-4 5-4-1 4-5 4z" fill="#2f9e44"/></svg><b id="fr" style="font-weight:500"></b></span><span id="sc"></span><span id="tm"></span></div>
 <div id="tools"><button id="snd" aria-label="ปิดหรือเปิดเสียง"></button><button id="full" aria-label="เต็มจอ"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="pause" aria-label="หยุดชั่วคราว"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
 </div>
-<div id="title"><div><h1>ฟิตตะลุยไทย</h1><p>พักกะทั้งที เที่ยวไทย 5 ที่ เก็บผลไม้ หลบของทอดของหวาน</p></div><div><div id="lv" role="group" aria-label="เลือกด่าน"></div><button class="go" id="play">เริ่มเล่น</button><br><span id="keys">เดินด้วยปุ่มลูกศร กระโดดด้วย Space</span></div></div>
+<div id="title"><div><h1>ฟิตตะลุยไทย</h1><p>พักกะทั้งที เที่ยวไทย 5 ที่ เก็บผลไม้ หลบของทอดของหวาน</p></div><div><div id="lv" role="group" aria-label="เลือกด่าน"></div><div id="starts"><button class="go" id="play">เริ่มเล่น</button><button class="go wide" id="playfull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>เล่นเต็มจอ</button></div><span id="keys">เดินด้วยปุ่มลูกศร กระโดดด้วย Space</span></div></div>
 <div id="panel" hidden><div id="card" role="dialog" aria-labelledby="ph"><h2 id="ph"></h2><div id="stars"></div><p id="pt"></p><p id="tip"></p><div id="acts"><button class="go" id="a1"></button><button class="alt" id="a2">เริ่มด่านใหม่</button><button class="alt" id="a3">เลือกด่าน</button></div></div></div>
 </main>
 <div id="pad" aria-hidden="true"><div id="dir"><i><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z"/></svg></i></div><div id="jump">กระโดด</div></div>
@@ -210,6 +218,12 @@ function kill(f){f.live=0;score+=20;say(f.x,f.y,'+20');sfx.stomp();puff(f.x+.45,
 let S=40,vw=20,vh=12,oy=0;
 function size(){const r=cv.getBoundingClientRect(),dp=Math.min(devicePixelRatio||1,2);cv.width=Math.max(1,r.width*dp);cv.height=Math.max(1,r.height*dp);S=Math.min(cv.height/12,cv.width/12);cache={}}
 const ro=new ResizeObserver(size);ro.observe(cv);size();
+/* iPhone รายงานขนาดจอช้าหลังหมุนเครื่อง จึงวัดซ้ำ */
+const again=()=>{scrollTo(0,0);for(const t of[0,150,500])setTimeout(()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(Math.abs(cv.width-r.width*d)>1||Math.abs(cv.height-r.height*d)>1)size()},t)};
+addEventListener('orientationchange',again);addEventListener('resize',again);window.visualViewport?.addEventListener('resize',again);
+const land=matchMedia('(orientation:landscape)');
+/* แนวนอนบนมือถือ: เว้นที่ให้ปุ่มซ้าย ตัวละครจะไม่ถูกปุ่มบัง */
+const padTiles=()=>land.matches&&document.body.classList.contains('touch')?($('dir').getBoundingClientRect().right*Math.min(devicePixelRatio||1,2))/S+.6:0;
 function spr(k,w,h,fn,x,y){let s=cache[k];if(!s){s=document.createElement('canvas');s.width=Math.ceil(w*S)+2;s.height=Math.ceil(h*S)+2;const g=s.getContext('2d');g.setTransform(S,0,0,S,1,1);fn(g);cache[k]=s}c.drawImage(s,x-1/S,y-1/S,s.width/S,s.height/S)}
 const rr=(g,x,y,w,h,r,f)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
 const el=(g,x,y,a,b,f,rot=0)=>{g.fillStyle=f;g.beginPath();g.ellipse(x,y,a,b,rot,0,TAU);g.fill()};
@@ -315,7 +329,7 @@ const loop=(k,w,h,fn,par,gap,y,off=0,dr=0)=>{let x=((off-cam*par+clock*dr*(calm?
 function draw(){
   const z=mode==='title'?1.25:1,s=S*z;vw=cv.width/s;vh=cv.height/s;
   const ext=vh-12;oy=ext>0?Math.max(ext*.82,ext-1.4):ext;if(mode==='title')oy-=ext>0?2.2:.7; // แถว 0 อยู่ที่ oy บนจอ
-  const tx=mode==='title'?0:Math.max(0,Math.min(W-vw,p.x-vw*(.4-.06*p.dir)));cam+=(tx-cam)*(mode==='title'?1:.09);
+  const tx=mode==='title'?0:Math.max(Math.min(0,2.2-padTiles()),Math.min(W-vw,p.x-vw*(.4-.06*p.dir)));cam+=(tx-cam)*(mode==='title'?1:.09);
   c.setTransform(s,0,0,s,0,0);
   const hz=oy+7.9,g=c.createLinearGradient(0,0,0,hz);T.sky.forEach((q,i)=>g.addColorStop([0,.6,1][i],q));c.fillStyle=g;c.fillRect(0,0,vw,hz+1);
   el(c,vw*.78,hz-1.6,1.25,1.25,T.sun);
@@ -326,9 +340,9 @@ function draw(){
   {const [k,w,h,f,par,gap,y]=MID[LV];loop(k,w,h,f,par,gap,oy+y+(LV===2?0:bob),4)}
   wave(oy+9.1,w2,.07,1.5,.4);wave(oy+10.1,w3,.08,1.8,.6);
   c.save();c.translate(-cam,oy);
-  const a=Math.max(0,Math.floor(cam)-1),b=Math.min(W-1,Math.ceil(cam+vw)+1),vis=(x,w)=>x+w>cam-1&&x<cam+vw+1;
+  const a=Math.max(-14,Math.floor(cam)-1),b=Math.min(W-1,Math.ceil(cam+vw)+1),vis=(x,w)=>x+w>cam-1&&x<cam+vw+1;
   if(LV===3)for(const [l,r] of segs){const n=Math.max(1,Math.round((r-l+1)/9)),w=(r-l+1)/n;if(w<6)continue;for(let i=0;i<n;i++){const x=l+i*w;if(!vis(x,w))continue;const y=k=>9.9-Math.sin(k*Math.PI)*3.1,pt=Array.from({length:9},(_,k)=>[x+k/8*w,y(k/8)]);for(let k=1;k<8;k++){ln(c,[pt[k],[pt[k][0],10]],.1,'#6d7f88');ln(c,[pt[k],[pt[k+(k<4?1:-1)][0],10]],.06,'#6d7f88')}ln(c,pt,.22,'#4a5a63')}}
-  else for(let x=a;x<=b;x++)if(at(x,10)==='#'&&x>=0){
+  else for(let x=a;x<=b;x++)if(at(x,10)==='#'){
     if(LV===0){if(x%2===0)B(c,x+.1,9,.12,1,'#8f5a2d');if(at(x+1,10)==='#'&&x%2===0&&at(x+2,10)==='#')ln(c,[[x+.16,9.15],[x+1.16,9.4],[x+2.16,9.15]],.06,'#f3dcae')}
     else if(LV===1){B(c,x,9,1.02,.14,'#fffdf4');B(c,x,9.85,1.02,.15,'#fffdf4');for(const q of[.15,.48,.81])rr(c,x+q,9.1,.12,.8,.05,'#f3e4cd')}
     else if(LV===2){if(x%5===1)for(const q of[0,.16,.32])pa(c,`M${x+q} 10l.08 -.4l.08 .4z`,'#4f9a40')}
@@ -337,7 +351,7 @@ function draw(){
   if(vis(CP,4))medic(CP);
   if(vis(GOAL-5,3)){B(c,GOAL-4,7.2,.1,2.8,'#36525e');[['#e2483d',.18],['#fff',.18],['#283a8c',.34],['#fff',.18],['#e2483d',.18]].reduce((y,[f,h])=>(B(c,GOAL-3.9,y,1.6,h,f),y+h),7.2)}
   for(const l of lifts)if(vis(l.x0-3,9)){const m=l.x+l.w/2,y=l.y;for(const q of[.15,l.w-.15])ln(c,[[l.x+q,y],[m+(q<1?-.35:.35),y-3]],.05,INK);c.globalAlpha=.92;el(c,m,y-4.1,1.05,1.2,T.balloon);el(c,m,y-4.1,.45,1.2,'#fffdf4');el(c,m-.62,y-4.55,.14,.3,'#ffffff88',.4);c.globalAlpha=1;rr(c,m-.36,y-3.05,.72,.16,.05,INK);rr(c,l.x,y,l.w,.2,.05,'#ffc526');rr(c,l.x+.1,y+.18,l.w-.2,.16,.04,'#b96a08')}
-  for(let x=a;x<=b;x++){if(at(x,10)==='#'&&x>=0){const l=x>0&&at(x-1,10)!=='#',r=x<W-1&&at(x+1,10)!=='#';spr('d'+l+r,1.02,2,q=>DECK[T.deck](q,l,r),x,10)}
+  for(let x=a;x<=b;x++){if(at(x,10)==='#'){const l=x>0&&at(x-1,10)!=='#',r=x<W-1&&at(x+1,10)!=='#';spr('d'+l+r,1.02,2,q=>DECK[T.deck](q,l,r),x,10)}
     for(let y=0;y<10;y++){const t=map[y][x];
       if(t==='=')spr('=',1.02,.6,q=>{q.fillStyle='#ffc526';q.fillRect(0,0,1.01,.1);q.fillStyle='#4c6b78';q.fillRect(0,.1,1.01,.16);q.fillStyle='#8fb0ba';for(let i=0;i<5;i++)q.fillRect(i*.2+.05,.13,.1,.09);ln(q,[[0,.28],[.5,.5],[1,.28]],.05,'#36525e')},x,y);
       else if(t==='B')spr('B',1,1,q=>{rr(q,.02,.02,.96,.96,.14,'#1b6fae');rr(q,.02,.02,.96,.2,.1,'#5aa9e0');q.lineWidth=.17;q.strokeStyle='#fffdf4';q.beginPath();q.arc(.5,.52,.26,0,TAU);q.stroke();q.strokeStyle='#ff6a1f';for(let i=0;i<4;i++){q.beginPath();q.arc(.5,.52,.26,i*TAU/4+.4,i*TAU/4+1.17);q.stroke()}},x,y);
@@ -366,11 +380,11 @@ const TIPS=['องค์การอนามัยโลกแนะนำใ�
 const star=(on,t)=>`<figure><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.1.8-5.3 4.8 1.5 7L12 17.6 5.700 21.200l1.500-7L1.900 9.400 9 8.600z" fill="${on?'#ffc526':'#d5dfdf'}" stroke="${on?'#b97700':'#aebfbf'}" stroke-linejoin="round"/></svg>${t}</figure>`;
 function panel(k){shown=k;let best=0;const need=Math.ceil(TOTAL*.8);
   if(k==='win'){try{best=+localStorage.getItem('fit-best-'+LV)||0;if(score>best)localStorage.setItem('fit-best-'+LV,score)}catch{}}
-  $('ph').textContent={win:T.end,over:'หมดแรงแล้ว',pause:'หยุดชั่วคราว'}[k];
+  $('ph').textContent={win:T.end,over:'หมดแรงแล้ว',pause:'หยุดชั่วคราว',full:'เล่นเต็มจอบน iPhone'}[k];
   $('stars').hidden=k!=='win';$('stars').innerHTML=star(1,'จบด่าน')+star(got>=need,`ผลไม้ ${need} ชิ้นขึ้นไป`)+star(!hurts,'ไม่เสียหัวใจเลย');
-  $('pt').textContent=k==='win'?`${score} คะแนน เก็บผลไม้ ${got}/${TOTAL} ใช้เวลา ${mmss(time)}`+(score>best&&best?' สถิติใหม่':best?` (สถิติเดิม ${best})`:''):k==='over'?(cp?'เล่นต่อจากจุดพยาบาลได้เลย':'ลองใหม่อีกครั้ง'):`${score} คะแนน เก็บผลไม้ ${got}/${TOTAL}`;
-  $('tip').hidden=k==='pause';$('tip').textContent=k==='win'?T.fact:TIPS[Math.floor(R()*3)];
-  $('a1').textContent={win:LV<4?'ไปต่อ '+LEVELS[LV+1].name:'เล่นตั้งแต่แรก',over:cp?'เล่นต่อ':'ลองใหม่',pause:'เล่นต่อ'}[k];$('a2').hidden=k==='over'&&!cp;$('a2').textContent=k==='win'?'เล่นด่านนี้อีกครั้ง':'เริ่มด่านใหม่';
+  $('pt').textContent=k==='win'?`${score} คะแนน เก็บผลไม้ ${got}/${TOTAL} ใช้เวลา ${mmss(time)}`+(score>best&&best?' สถิติใหม่':best?` (สถิติเดิม ${best})`:''):k==='over'?(cp?'เล่นต่อจากจุดพยาบาลได้เลย':'ลองใหม่อีกครั้ง'):k==='full'?'เบราว์เซอร์นี้เปิดเต็มจอจากปุ่มไม่ได้ ให้เปิดเกมใน Safari กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม” จากนั้นเปิดเกมจากไอคอนที่ได้':`${score} คะแนน เก็บผลไม้ ${got}/${TOTAL}`;
+  $('tip').hidden=k==='pause'||k==='full';$('tip').textContent=k==='win'?T.fact:TIPS[Math.floor(R()*3)];
+  $('a1').textContent={win:LV<4?'ไปต่อ '+LEVELS[LV+1].name:'เล่นตั้งแต่แรก',over:cp?'เล่นต่อ':'ลองใหม่',pause:'เล่นต่อ',full:'เล่นแบบปกติ'}[k];$('a2').hidden=k==='full'||(k==='over'&&!cp);$('a3').hidden=k==='full';$('a2').textContent=k==='win'?'เล่นด่านนี้อีกครั้ง':'เริ่มด่านใหม่';
   $('panel').hidden=false;$('a1').focus({preventScroll:true})}
 function go(){shown='';last='';$('panel').hidden=$('title').hidden=true;$('hud').hidden=false;document.body.classList.remove('idle');mode='play';release();audio();cv.focus({preventScroll:true})}
 function retry(){if(cp){mkFoes();spawn(CP+.5);p.inv=1.5}else reset()}
@@ -382,8 +396,17 @@ $('a3').onclick=()=>{shown='';$('panel').hidden=$('hud').hidden=true;$('title').
 $('pause').onclick=pause;
 const SPK=()=>$('snd').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z" fill="#0b3442"/><path d="${mute?'M16 9.500l5 5M21 9.500l-5 5':'M15.500 9q2 3 0 6M18.500 6.500q4 5.500 0 11'}"/></svg>`;SPK();
 $('snd').onclick=()=>{mute=!mute;audio();if(master)master.gain.value=mute?0:.5;try{localStorage.setItem('fit-mute',mute?1:0)}catch{}SPK();cv.focus({preventScroll:true})};
-if(!document.fullscreenEnabled)$('full').hidden=true;
-$('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});cv.focus({preventScroll:true})};
+const root=document.documentElement,FS=root.requestFullscreen||root.webkitRequestFullscreen,isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const canFull=!!FS&&(document.fullscreenEnabled||document.webkitFullscreenEnabled),app=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+if(app)$('full').hidden=$('playfull').hidden=true;
+async function enterFull(){try{await FS.call(root,{navigationUI:'hide'});if(document.body.classList.contains('touch'))await screen.orientation?.lock?.('landscape')}catch{}}
+async function exitFull(){try{await(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch{}}
+/* เบราว์เซอร์ที่เปิดเต็มจอไม่ได้ (iPhone บางรุ่น) บอกวิธีเพิ่มเกมไว้ที่หน้าจอโฮมแทน */
+function fullHelp(){if(mode==='play'){mode='pause';release()}panel('full')}
+$('playfull').onclick=()=>{if(canFull){enterFull();go()}else fullHelp()};
+$('full').onclick=()=>{if(!canFull)return fullHelp();isFull()?exitFull():enterFull();cv.focus({preventScroll:true})};
+const fullMark=()=>{const f=isFull();$('full').ariaLabel=f?'ออกจากเต็มจอ':'เต็มจอ';$('full').querySelector('path').setAttribute('d',f?'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5':'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')};
+for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,fullMark);
 
 /* ---------- ปุ่มควบคุม ---------- */
 const held=new Set(),MAP={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'j',ArrowUp:'j',KeyW:'j',KeyX:'j'};
