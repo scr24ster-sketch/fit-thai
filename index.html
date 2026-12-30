@@ -41,6 +41,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 #starts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .go.wide{background:#fffdf4;color:#0b3442;text-shadow:none;box-shadow:0 5px 0 #0b344288;padding-inline:26px;display:flex;align-items:center;gap:9px}
 .wide svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#snd2{background:#fffdf4;border-radius:99px;min-height:44px;padding:4px 18px;font-size:15px;margin:12px 6px 0;box-shadow:0 3px 0 #0b344266}
 .alt{background:#d9eff0;min-height:48px;padding:6px 24px;border-radius:99px}
 #panel{position:absolute;inset:0;background:#0b3442b8;display:grid;place-items:center;padding:12px;overflow:auto}
 #card{background:#fffdf4;border-radius:22px;padding:20px 24px;width:min(420px,100%);text-align:center;box-shadow:0 6px 0 #06242f}
@@ -59,7 +60,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 #jump{width:104px;height:104px;background:#ff6a1f;color:#fff;font-size:20px;font-weight:600;box-shadow:0 6px 0 #b83f07;touch-action:none}
 #dir i.on,#jump.on{transform:translateY(4px);box-shadow:none;filter:brightness(.9)}
 @media(orientation:landscape){.touch #pad{position:absolute;left:0;right:0;bottom:0;height:auto;background:none;border:0;pointer-events:none;opacity:.78}.touch #pad>*{pointer-events:auto}.touch #dir{background:#0a465788}.touch #dir i{width:66px;height:66px}.touch #jump{width:86px;height:86px;font-size:17px}.idle #pad{display:none!important}}
-@media(max-height:420px){#title{padding-block:10px}#title p{font-size:14px}#title h1{font-size:40px}#lv{margin-bottom:6px;flex-wrap:nowrap}#lv button{padding:3px 10px;font-size:14px}#keys{display:none}.go{min-height:48px;font-size:19px;padding-inline:24px}#card{padding:12px 20px}#card h2{font-size:24px}#stars svg{width:38px;height:38px}}
+@media(max-height:420px){#title{padding-block:10px}#title p{font-size:14px}#title h1{font-size:40px}#title>div:last-child{display:flex;flex-direction:column;align-items:center}#starts{flex-wrap:nowrap}#snd2{position:absolute;right:calc(12px + env(safe-area-inset-right,0px));top:10px;margin:0;font-size:14px;padding-inline:12px}#lv{margin-bottom:6px;flex-wrap:nowrap}#lv button{padding:3px 10px;font-size:14px}#keys{display:none}.go{min-height:48px;font-size:19px;padding-inline:24px}#card{padding:12px 20px}#card h2{font-size:24px}#stars svg{width:38px;height:38px}}
 </style>
 </head>
 <body class="idle">
@@ -69,7 +70,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 <div id="stats"><span id="hp" role="img" aria-label="หัวใจ"></span><span><svg viewBox="0 0 20 20"><path d="M10 5C4 2 1 7 2 12s5 7 8 5c3 2 7 0 8-5S16 2 10 5z" fill="#ff8a1f"/><path d="M10 5q0-4 5-4-1 4-5 4z" fill="#2f9e44"/></svg><b id="fr" style="font-weight:500"></b></span><span id="sc"></span><span id="tm"></span></div>
 <div id="tools"><button id="snd" aria-label="ปิดหรือเปิดเสียง"></button><button id="full" aria-label="เต็มจอ"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="pause" aria-label="หยุดชั่วคราว"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
 </div>
-<div id="title"><div><h1>ฟิตตะลุยไทย</h1><p>พักกะทั้งที เที่ยวไทย 5 ที่ เก็บผลไม้ หลบของทอดของหวาน</p></div><div><div id="lv" role="group" aria-label="เลือกด่าน"></div><div id="starts"><button class="go" id="play">เริ่มเล่น</button><button class="go wide" id="playfull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>เล่นเต็มจอ</button></div><span id="keys">เดินด้วยปุ่มลูกศร กระโดดด้วย Space</span></div></div>
+<div id="title"><div><h1>ฟิตตะลุยไทย</h1><p>พักกะทั้งที เที่ยวไทย 5 ที่ เก็บผลไม้ หลบของทอดของหวาน</p></div><div><div id="lv" role="group" aria-label="เลือกด่าน"></div><div id="starts"><button class="go" id="play">เริ่มเล่น</button><button class="go wide" id="playfull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>เล่นเต็มจอ</button></div><button id="snd2"></button><span id="keys">เดินด้วยปุ่มลูกศร กระโดดด้วย Space</span></div></div>
 <div id="panel" hidden><div id="card" role="dialog" aria-labelledby="ph"><h2 id="ph"></h2><div id="stars"></div><p id="pt"></p><p id="tip"></p><div id="acts"><button class="go" id="a1"></button><button class="alt" id="a2">เริ่มด่านใหม่</button><button class="alt" id="a3">เลือกด่าน</button></div></div></div>
 </main>
 <div id="pad" aria-hidden="true"><div id="dir"><i><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z"/></svg></i></div><div id="jump">กระโดด</div></div>
@@ -149,11 +150,25 @@ function mkFoes(){foes=foes0.map(([k,x,y=10])=>({k,x:x-.45,y:y-.95,w:.9,h:.95,vx
 /* ---------- เสียง ---------- */
 let ac,master,mute=false,mt=0,mi=0;
 try{mute=localStorage.getItem('fit-mute')==='1'}catch{}
-function audio(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=mute?0:.5;master.connect(ac.destination)}ac.resume()}catch{}}
-function tone(f,d,type='square',v=.12,to=f,t=0){if(!ac||mute)return;const s=ac.currentTime+t,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(master);o.start(s);o.stop(s+d)}
+/* iPhone ปิดเสียงเว็บเมื่อเปิดโหมดเงียบ จึงบอกระบบว่าเป็นเสียงแบบเล่นสื่อ รุ่นเก่าใช้ไฟล์เสียงเงียบช่วย */
+let quiet;
+function silentTrack(){if(quiet||navigator.audioSession||!/iPhone|iPad|iPod/.test(navigator.userAgent))return;
+  const n=4000,b=new DataView(new ArrayBuffer(44+n)),w=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');b.setUint32(4,36+n,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,8000,true);b.setUint32(28,8000,true);b.setUint16(32,1,true);b.setUint16(34,8,true);w(36,'data');b.setUint32(40,n,true);for(let i=0;i<n;i++)b.setUint8(44+i,128);
+  quiet=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));quiet.loop=true;quiet.setAttribute('playsinline','')}
+function audio(){try{
+  if(!ac){if(navigator.audioSession)navigator.audioSession.type='playback';
+    ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=mute?0:1;
+    const k=ac.createDynamicsCompressor();k.threshold.value=-16;k.ratio.value=5;k.attack.value=.004;k.release.value=.15;const out=ac.createGain();out.gain.value=1.1;master.connect(k).connect(out).connect(ac.destination)}
+  if(ac.state!=='running')ac.resume()?.catch?.(()=>{});
+  silentTrack();if(quiet&&!mute&&quiet.paused)quiet.play().catch(()=>{})}catch{}}
+/* ปลุกเสียงทุกครั้งที่แตะหรือกดปุ่ม เผื่อระบบหยุดเสียงไป เช่น มีสายเข้า */
+for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,()=>{if(!ac||ac.state!=='running'||quiet?.paused)audio()},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){quiet?.pause();ac?.suspend?.()?.catch?.(()=>{})}else if(ac)audio()});
+function tone(f,d,type='square',v=.12,to=f,t=0){if(!ac||mute)return;v*=2.6;const s=Math.max(ac.currentTime,ac.currentTime+t),o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.008);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(master);o.start(s);o.stop(s+d+.02)}
 const sfx={jump:()=>tone(280,.16,'square',.07,620),fruit:()=>{tone(784,.07,'triangle',.2);tone(1175,.12,'triangle',.2,1175,.06)},stomp:()=>tone(240,.14,'sawtooth',.12,70),hurt:()=>tone(330,.35,'sawtooth',.12,90),box:()=>tone(170,.1,'square',.1,260),power:()=>[523,659,880,1047].forEach((f,i)=>tone(f,.13,'square',.08,f,i*.07)),splash:()=>tone(500,.4,'sine',.2,80),win:()=>[523,587,784,880,1047,1319].forEach((f,i)=>tone(f,.22,'square',.09,f,i*.12))};
 const N=[0,262,294,330,392,440,523,587,659],TUNE=[3,0,5,6,0,5,3,0,2,0,3,4,0,3,2,0,1,0,3,5,0,6,5,0,4,3,0,2,0,1,2,0],BASS=[1,1,5,5,4,4,2,4];
-function music(){if(!ac||mute||mode!=='play'){mt=0;return}const n=ac.currentTime;if(!mt)mt=n+.05;while(mt<n+.15){const f=N[TUNE[(mi+LV*8)%32]],d=mt-n;if(f)tone(f,.14,'triangle',.09,f,d);if(mi%2===0)tone(N[BASS[(mi>>2)%8]]/2,.13,'triangle',.11,N[BASS[(mi>>2)%8]]/2,d);mi++;mt+=.15}}
+function music(){if(!ac||mute||ac.state!=='running'||mode!=='play'){mt=0;return}const n=ac.currentTime;if(mt<n)mt=n+.05;while(mt<n+.15){const f=N[TUNE[(mi+LV*8)%32]],d=mt-n;if(f){tone(f*2,.16,'triangle',.11,f*2,d);tone(f,.12,'square',.03,f,d)}if(mi%2===0)tone(N[BASS[(mi>>2)%8]]/2,.15,'triangle',.13,N[BASS[(mi>>2)%8]]/2,d);mi++;mt+=.15}}
 
 /* ---------- ฟิสิกส์ ---------- */
 function moveX(o,dx){o.x+=dx;const y0=Math.floor(o.y+.02),y1=Math.floor(o.y+o.h-.02);let hit=0;
@@ -386,7 +401,7 @@ function panel(k){shown=k;let best=0;const need=Math.ceil(TOTAL*.8);
   $('tip').hidden=k==='pause'||k==='full';$('tip').textContent=k==='win'?T.fact:TIPS[Math.floor(R()*3)];
   $('a1').textContent={win:LV<4?'ไปต่อ '+LEVELS[LV+1].name:'เล่นตั้งแต่แรก',over:cp?'เล่นต่อ':'ลองใหม่',pause:'เล่นต่อ',full:'เล่นแบบปกติ'}[k];$('a2').hidden=k==='full'||(k==='over'&&!cp);$('a3').hidden=k==='full';$('a2').textContent=k==='win'?'เล่นด่านนี้อีกครั้ง':'เริ่มด่านใหม่';
   $('panel').hidden=false;$('a1').focus({preventScroll:true})}
-function go(){shown='';last='';$('panel').hidden=$('title').hidden=true;$('hud').hidden=false;document.body.classList.remove('idle');mode='play';release();audio();cv.focus({preventScroll:true})}
+function go(){shown='';last='';$('panel').hidden=$('title').hidden=true;$('hud').hidden=false;document.body.classList.remove('idle');mode='play';release();audio();if(!mute&&time===0)sfx.power();cv.focus({preventScroll:true})}
 function retry(){if(cp){mkFoes();spawn(CP+.5);p.inv=1.5}else reset()}
 function pause(){if(mode==='play'){mode='pause';release();panel('pause')}}
 $('play').onclick=()=>go();
@@ -394,8 +409,9 @@ $('a1').onclick=()=>{if(shown==='win'){load((LV+1)%5);reset()}else if(shown==='o
 $('a2').onclick=()=>{reset();go()};
 $('a3').onclick=()=>{shown='';$('panel').hidden=$('hud').hidden=true;$('title').hidden=false;document.body.classList.add('idle');mode='title';load(LV);reset();levels()};
 $('pause').onclick=pause;
-const SPK=()=>$('snd').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z" fill="#0b3442"/><path d="${mute?'M16 9.500l5 5M21 9.500l-5 5':'M15.500 9q2 3 0 6M18.500 6.500q4 5.500 0 11'}"/></svg>`;SPK();
-$('snd').onclick=()=>{mute=!mute;audio();if(master)master.gain.value=mute?0:.5;try{localStorage.setItem('fit-mute',mute?1:0)}catch{}SPK();cv.focus({preventScroll:true})};
+const SPK=()=>{$('snd').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z" fill="#0b3442"/><path d="${mute?'M16 9.500l5 5M21 9.500l-5 5':'M15.500 9q2 3 0 6M18.500 6.500q4 5.500 0 11'}"/></svg>`;$('snd').ariaLabel=mute?'เปิดเสียง':'ปิดเสียง';$('snd2').textContent=mute?'เสียงปิดอยู่ แตะเพื่อเปิด':'เสียงเปิดอยู่'};SPK();
+const flip=()=>{mute=!mute;audio();if(master)master.gain.value=mute?0:1;if(mute)quiet?.pause();else sfx.power();try{localStorage.setItem('fit-mute',mute?1:0)}catch{}SPK()};
+$('snd').onclick=()=>{flip();cv.focus({preventScroll:true})};$('snd2').onclick=flip;
 const root=document.documentElement,FS=root.requestFullscreen||root.webkitRequestFullscreen,isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 const canFull=!!FS&&(document.fullscreenEnabled||document.webkitFullscreenEnabled),app=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 if(app)$('full').hidden=$('playfull').hidden=true;
