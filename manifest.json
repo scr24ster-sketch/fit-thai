@@ -1,0 +1,24 @@
+{
+ "name": "ฟิตตะลุยไทย",
+ "short_name": "ฟิตตะลุยไทย",
+ "lang": "th",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#0a4657",
+ "theme_color": "#0a4657",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
