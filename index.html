@@ -5,6 +5,9 @@
 <title>ฟิตตะลุยไทย</title>
 <meta name="description" content="เกมวิ่งกระโดดเที่ยวไทย 5 ด่าน เก็บผลไม้ หลบของทอดของหวาน">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -41,10 +44,20 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 #starts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .go.wide{background:#fffdf4;color:#0b3442;text-shadow:none;box-shadow:0 5px 0 #0b344288;padding-inline:26px;display:flex;align-items:center;gap:9px}
 .wide svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-#snd2{background:#fffdf4;border-radius:99px;min-height:44px;padding:4px 18px;font-size:15px;margin:12px 6px 0;box-shadow:0 3px 0 #0b344266}
+#chips{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px}
+#chips button{background:#fffdf4;border-radius:99px;min-height:44px;padding:4px 18px;font-size:15px;margin:12px 0 0;box-shadow:0 3px 0 #0b344266}
 .alt{background:#d9eff0;min-height:48px;padding:6px 24px;border-radius:99px}
 #panel{position:absolute;inset:0;background:#0b3442b8;display:grid;place-items:center;padding:12px;overflow:auto}
 #card{background:#fffdf4;border-radius:22px;padding:20px 24px;width:min(420px,100%);text-align:center;box-shadow:0 6px 0 #06242f}
+#home{position:absolute;inset:0;z-index:3;background:#0b3442b8;display:grid;place-items:center;padding:12px;overflow:auto}
+#homecard{background:#fffdf4;border-radius:22px;padding:18px 20px;width:min(400px,100%);text-align:center;box-shadow:0 6px 0 #06242f}
+#homecard h2{margin:0;font-size:24px;font-weight:600;line-height:1.3}
+#homecard p{margin:4px 0;font-size:15px}
+#homecard ol{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px;text-align:left}
+#homecard li{display:flex;align-items:center;gap:12px;background:#d9eff0;border-radius:14px;padding:8px 12px}
+#homecard li svg{width:52px;height:52px;flex:none}
+#homecard .go{font-size:19px;min-height:50px}
+#link{font-size:14px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 #card h2{margin:0;font-size:30px;font-weight:600;line-height:1.3}
 #card p{margin:6px 0}
 #stars{display:flex;justify-content:center;gap:4px;margin:6px 0}
@@ -60,7 +73,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 #jump{width:104px;height:104px;background:#ff6a1f;color:#fff;font-size:20px;font-weight:600;box-shadow:0 6px 0 #b83f07;touch-action:none}
 #dir i.on,#jump.on{transform:translateY(4px);box-shadow:none;filter:brightness(.9)}
 @media(orientation:landscape){.touch #pad{position:absolute;left:0;right:0;bottom:0;height:auto;background:none;border:0;pointer-events:none;opacity:.78}.touch #pad>*{pointer-events:auto}.touch #dir{background:#0a465788}.touch #dir i{width:66px;height:66px}.touch #jump{width:86px;height:86px;font-size:17px}.idle #pad{display:none!important}}
-@media(max-height:420px){#title{padding-block:10px}#title p{font-size:14px}#title h1{font-size:40px}#title>div:last-child{display:flex;flex-direction:column;align-items:center}#starts{flex-wrap:nowrap}#snd2{position:absolute;right:calc(12px + env(safe-area-inset-right,0px));top:10px;margin:0;font-size:14px;padding-inline:12px}#lv{margin-bottom:6px;flex-wrap:nowrap}#lv button{padding:3px 10px;font-size:14px}#keys{display:none}.go{min-height:48px;font-size:19px;padding-inline:24px}#card{padding:12px 20px}#card h2{font-size:24px}#stars svg{width:38px;height:38px}}
+@media(max-height:420px){#title{padding-block:10px}#title p{font-size:14px}#title h1{font-size:40px}#title>div:last-child{display:flex;flex-direction:column;align-items:center}#starts{flex-wrap:nowrap}#chips button{position:absolute;right:calc(12px + env(safe-area-inset-right,0px));top:10px;margin:0;font-size:14px;padding-inline:12px}#chips #tohome{right:auto;left:calc(12px + env(safe-area-inset-left,0px))}#homecard ol{grid-template-columns:repeat(3,minmax(0,1fr))}#homecard li{flex-direction:column;text-align:center;font-size:14px;line-height:1.35}#homecard{width:min(620px,100%)}#lv{margin-bottom:6px;flex-wrap:nowrap}#lv button{padding:3px 10px;font-size:14px}#keys{display:none}.go{min-height:48px;font-size:19px;padding-inline:24px}#card{padding:12px 20px}#card h2{font-size:24px}#stars svg{width:38px;height:38px}}
 </style>
 </head>
 <body class="idle">
@@ -70,8 +83,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 <div id="stats"><span id="hp" role="img" aria-label="หัวใจ"></span><span><svg viewBox="0 0 20 20"><path d="M10 5C4 2 1 7 2 12s5 7 8 5c3 2 7 0 8-5S16 2 10 5z" fill="#ff8a1f"/><path d="M10 5q0-4 5-4-1 4-5 4z" fill="#2f9e44"/></svg><b id="fr" style="font-weight:500"></b></span><span id="sc"></span><span id="tm"></span></div>
 <div id="tools"><button id="snd" aria-label="ปิดหรือเปิดเสียง"></button><button id="full" aria-label="เต็มจอ"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="pause" aria-label="หยุดชั่วคราว"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
 </div>
-<div id="title"><div><h1>ฟิตตะลุยไทย</h1><p>พักกะทั้งที เที่ยวไทย 5 ที่ เก็บผลไม้ หลบของทอดของหวาน</p></div><div><div id="lv" role="group" aria-label="เลือกด่าน"></div><div id="starts"><button class="go" id="play">เริ่มเล่น</button><button class="go wide" id="playfull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>เล่นเต็มจอ</button></div><button id="snd2"></button><span id="keys">เดินด้วยปุ่มลูกศร กระโดดด้วย Space</span></div></div>
+<div id="title"><div><h1>ฟิตตะลุยไทย</h1><p>พักกะทั้งที เที่ยวไทย 5 ที่ เก็บผลไม้ หลบของทอดของหวาน</p></div><div><div id="lv" role="group" aria-label="เลือกด่าน"></div><div id="starts"><button class="go" id="play">เริ่มเล่น</button><button class="go wide" id="playfull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>เล่นเต็มจอ</button></div><div id="chips"><button id="snd2"></button><button id="tohome" hidden>เพิ่มลงหน้าจอโฮม</button></div><span id="keys">เดินด้วยปุ่มลูกศร กระโดดด้วย Space</span></div></div>
 <div id="panel" hidden><div id="card" role="dialog" aria-labelledby="ph"><h2 id="ph"></h2><div id="stars"></div><p id="pt"></p><p id="tip"></p><div id="acts"><button class="go" id="a1"></button><button class="alt" id="a2">เริ่มด่านใหม่</button><button class="alt" id="a3">เลือกด่าน</button></div></div></div>
+<div id="home" hidden><div id="homecard" role="dialog" aria-labelledby="hh"><h2 id="hh">เก็บเกมไว้ที่หน้าจอโฮม</h2><p id="hp1"></p><ol id="hs"></ol><p id="link"></p><div id="hacts" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px"><button class="go" id="inst"></button><button class="alt" id="hcopy">คัดลอกลิงก์</button><button class="alt" id="hclose">ไว้ทีหลัง</button></div></div></div>
 </main>
 <div id="pad" aria-hidden="true"><div id="dir"><i><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z"/></svg></i></div><div id="jump">กระโดด</div></div>
 <script>
@@ -395,11 +409,11 @@ const TIPS=['องค์การอนามัยโลกแนะนำใ�
 const star=(on,t)=>`<figure><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.1.8-5.3 4.8 1.5 7L12 17.6 5.700 21.200l1.500-7L1.900 9.400 9 8.600z" fill="${on?'#ffc526':'#d5dfdf'}" stroke="${on?'#b97700':'#aebfbf'}" stroke-linejoin="round"/></svg>${t}</figure>`;
 function panel(k){shown=k;let best=0;const need=Math.ceil(TOTAL*.8);
   if(k==='win'){try{best=+localStorage.getItem('fit-best-'+LV)||0;if(score>best)localStorage.setItem('fit-best-'+LV,score)}catch{}}
-  $('ph').textContent={win:T.end,over:'หมดแรงแล้ว',pause:'หยุดชั่วคราว',full:'เล่นเต็มจอบน iPhone'}[k];
+  $('ph').textContent={win:T.end,over:'หมดแรงแล้ว',pause:'หยุดชั่วคราว'}[k];
   $('stars').hidden=k!=='win';$('stars').innerHTML=star(1,'จบด่าน')+star(got>=need,`ผลไม้ ${need} ชิ้นขึ้นไป`)+star(!hurts,'ไม่เสียหัวใจเลย');
-  $('pt').textContent=k==='win'?`${score} คะแนน เก็บผลไม้ ${got}/${TOTAL} ใช้เวลา ${mmss(time)}`+(score>best&&best?' สถิติใหม่':best?` (สถิติเดิม ${best})`:''):k==='over'?(cp?'เล่นต่อจากจุดพยาบาลได้เลย':'ลองใหม่อีกครั้ง'):k==='full'?'เบราว์เซอร์นี้เปิดเต็มจอจากปุ่มไม่ได้ ให้เปิดเกมใน Safari กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม” จากนั้นเปิดเกมจากไอคอนที่ได้':`${score} คะแนน เก็บผลไม้ ${got}/${TOTAL}`;
-  $('tip').hidden=k==='pause'||k==='full';$('tip').textContent=k==='win'?T.fact:TIPS[Math.floor(R()*3)];
-  $('a1').textContent={win:LV<4?'ไปต่อ '+LEVELS[LV+1].name:'เล่นตั้งแต่แรก',over:cp?'เล่นต่อ':'ลองใหม่',pause:'เล่นต่อ',full:'เล่นแบบปกติ'}[k];$('a2').hidden=k==='full'||(k==='over'&&!cp);$('a3').hidden=k==='full';$('a2').textContent=k==='win'?'เล่นด่านนี้อีกครั้ง':'เริ่มด่านใหม่';
+  $('pt').textContent=k==='win'?`${score} คะแนน เก็บผลไม้ ${got}/${TOTAL} ใช้เวลา ${mmss(time)}`+(score>best&&best?' สถิติใหม่':best?` (สถิติเดิม ${best})`:''):k==='over'?(cp?'เล่นต่อจากจุดพยาบาลได้เลย':'ลองใหม่อีกครั้ง'):`${score} คะแนน เก็บผลไม้ ${got}/${TOTAL}`;
+  $('tip').hidden=k==='pause';$('tip').textContent=k==='win'?T.fact:TIPS[Math.floor(R()*3)];
+  $('a1').textContent={win:LV<4?'ไปต่อ '+LEVELS[LV+1].name:'เล่นตั้งแต่แรก',over:cp?'เล่นต่อ':'ลองใหม่',pause:'เล่นต่อ'}[k];$('a2').hidden=k==='over'&&!cp;$('a2').textContent=k==='win'?'เล่นด่านนี้อีกครั้ง':'เริ่มด่านใหม่';
   $('panel').hidden=false;$('a1').focus({preventScroll:true})}
 function go(){shown='';last='';$('panel').hidden=$('title').hidden=true;$('hud').hidden=false;document.body.classList.remove('idle');mode='play';release();audio();if(!mute&&time===0)sfx.power();cv.focus({preventScroll:true})}
 function retry(){if(cp){mkFoes();spawn(CP+.5);p.inv=1.5}else reset()}
@@ -413,14 +427,35 @@ const SPK=()=>{$('snd').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9.500v5h
 const flip=()=>{mute=!mute;audio();if(master)master.gain.value=mute?0:1;if(mute)quiet?.pause();else sfx.power();try{localStorage.setItem('fit-mute',mute?1:0)}catch{}SPK()};
 $('snd').onclick=()=>{flip();cv.focus({preventScroll:true})};$('snd2').onclick=flip;
 const root=document.documentElement,FS=root.requestFullscreen||root.webkitRequestFullscreen,isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
-const canFull=!!FS&&(document.fullscreenEnabled||document.webkitFullscreenEnabled),app=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const canFull=!!FS&&(document.fullscreenEnabled||document.webkitFullscreenEnabled),app=matchMedia('(display-mode:standalone)').matches||(matchMedia('(display-mode:fullscreen)').matches&&!isFull())||navigator.standalone===true;
 if(app)$('full').hidden=$('playfull').hidden=true;
 async function enterFull(){try{await FS.call(root,{navigationUI:'hide'});if(document.body.classList.contains('touch'))await screen.orientation?.lock?.('landscape')}catch{}}
 async function exitFull(){try{await(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch{}}
-/* เบราว์เซอร์ที่เปิดเต็มจอไม่ได้ (iPhone บางรุ่น) บอกวิธีเพิ่มเกมไว้ที่หน้าจอโฮมแทน */
-function fullHelp(){if(mode==='play'){mode='pause';release()}panel('full')}
-$('playfull').onclick=()=>{if(canFull){enterFull();go()}else fullHelp()};
-$('full').onclick=()=>{if(!canFull)return fullHelp();isFull()?exitFull():enterFull();cv.focus({preventScroll:true})};
+/* เว็บเพิ่มไอคอนลงหน้าจอโฮมเองไม่ได้: Android ใช้ปุ่มติดตั้งของเบราว์เซอร์ iPhone บอกวิธีพร้อมภาพ */
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/.test(navigator.userAgent);
+const phone=(x)=>`<svg viewBox="0 0 52 52" aria-hidden="true"><rect x="2" y="2" width="48" height="48" rx="11" fill="#fff"/>${x}</svg>`,S1='fill="none" stroke="#0a7aff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const ART={share:phone(`<path d="M20 21h-5v20h22V21h-5M26 31V9M19 15l7-7 7 7" ${S1}/>`),add:phone('<rect x="13" y="13" width="26" height="26" rx="6" fill="none" stroke="#0b3442" stroke-width="3"/><path d="M26 20v12M20 26h12" stroke="#0b3442" stroke-width="3" stroke-linecap="round"/>'),dots:phone('<g fill="#0b3442"><circle cx="26" cy="13" r="3.500"/><circle cx="26" cy="26" r="3.500"/><circle cx="26" cy="39" r="3.500"/></g>'),
+ icon:'<svg viewBox="0 0 52 52" aria-hidden="true"><rect x="2" y="2" width="48" height="48" rx="11" fill="#2fb0bd"/><path d="M4 26C8 6 22 8 24 34H2Z" fill="#7fa7a0"/><path d="M2 38h48v4a10 10 0 0 1-10 8H12A10 10 0 0 1 2 42Z" fill="#c98a4b"/><rect x="20" y="24" width="14" height="15" rx="4" fill="#ff6a1f"/><circle cx="27" cy="19" r="7" fill="#e0a071"/><path d="M18 17a9 9 0 0 1 18 0h2v2.500H18Z" fill="#fffdf4"/></svg>'};
+const STEP={ios:[['share','แตะปุ่มแชร์ บางเครื่องอยู่ในปุ่ม •••'],['add','เลือก “เพิ่มไปยังหน้าจอโฮม”'],['icon','แตะ “เพิ่ม” แล้วเปิดเกมจากไอคอน']],android:[['dots','แตะเมนูของเบราว์เซอร์'],['add','เลือก “เพิ่มลงในหน้าจอหลัก”'],['icon','ยืนยัน แล้วเปิดเกมจากไอคอน']]};
+let ask=null,seen=false;try{seen=localStorage.getItem('fit-home')==='1'}catch{}
+const homeSeen=()=>{seen=true;try{localStorage.setItem('fit-home','1')}catch{}};
+function homeHelp(full){if(mode==='play'){mode='pause';release()}
+  $('hp1').textContent=full?'เบราว์เซอร์นี้เปิดเต็มจอจากปุ่มไม่ได้ แต่ถ้าเปิดเกมจากไอคอนที่หน้าจอโฮม เกมจะเต็มจอ':ask?'แตะครั้งเดียว แล้วกดยืนยัน ครั้งหน้าเปิดเกมจากไอคอนได้เลย':'ครั้งหน้าเปิดเกมจากไอคอนได้เลย และเล่นเต็มจอ';
+  $('hs').hidden=!!ask;$('hs').innerHTML=STEP[ios?'ios':'android'].map(([a,t])=>`<li>${ART[a]}<span>${t}</span></li>`).join('');
+  $('link').hidden=$('hcopy').hidden=!!ask;$('link').textContent=(ios?'ถ้าไม่เห็นเมนูนี้ ให้เปิดใน Safari: ':'ถ้าไม่เห็นเมนูนี้ ให้เปิดใน Chrome: ')+location.href.split(/[?#]/)[0];
+  $('inst').textContent=ask?'ติดตั้งเกม':'เข้าใจแล้ว';$('hclose').hidden=!ask;$('hcopy').textContent='คัดลอกลิงก์';$('home').hidden=false;$('inst').focus({preventScroll:true})}
+function homeClose(){homeSeen();$('home').hidden=true;if(mode==='pause'&&$('panel').hidden)go()}
+$('inst').onclick=async()=>{const q=ask;if(q){ask=null;try{q.prompt();const r=await q.userChoice;if(r.outcome==='accepted')$('tohome').hidden=true}catch{}}homeClose()};
+$('hclose').onclick=homeClose;
+$('hcopy').onclick=async()=>{const u=location.href.split(/[?#]/)[0];try{await navigator.clipboard.writeText(u);$('hcopy').textContent='คัดลอกแล้ว'}catch{$('hcopy').textContent='แตะค้างที่ลิงก์เพื่อคัดลอก'}};
+$('tohome').onclick=()=>homeHelp();
+if(!app&&(ios||android))$('tohome').hidden=false;
+const homeAuto=()=>{if(!seen&&!app&&mode==='title'&&$('home').hidden)homeHelp()};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('tohome').hidden=false;if(android)homeAuto()});
+addEventListener('appinstalled',()=>{ask=null;homeSeen();$('tohome').hidden=$('home').hidden=true});
+if(ios)setTimeout(homeAuto,700);
+$('playfull').onclick=()=>{if(canFull){enterFull();go()}else homeHelp(true)};
+$('full').onclick=()=>{if(!canFull)return homeHelp(true);isFull()?exitFull():enterFull();cv.focus({preventScroll:true})};
 const fullMark=()=>{const f=isFull();$('full').ariaLabel=f?'ออกจากเต็มจอ':'เต็มจอ';$('full').querySelector('path').setAttribute('d',f?'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5':'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5')};
 for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,fullMark);
 
@@ -429,7 +464,7 @@ const held=new Set(),MAP={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'
 const tch={l:0,r:0,j:0};
 const sync=()=>{for(const k of'lrj'){const v=(tch[k]||[...held].some(h=>MAP[h]===k))?1:0;if(k==='j'&&v&&!key.j)jbuf=.12;key[k]=v}$('dir').children[0].className=tch.l?'on':'';$('dir').children[1].className=tch.r?'on':'';$('jump').className=tch.j?'on':''};
 function release(){held.clear();tch.l=tch.r=tch.j=0;jbuf=0;sync();jbuf=0}
-addEventListener('keydown',e=>{if(mode==='play'){if(MAP[e.code]){e.preventDefault();if(!e.repeat){held.add(e.code);sync()}}else if(e.code==='KeyP'||e.code==='Escape')pause()}else if(mode==='pause'&&(e.code==='KeyP'||e.code==='Escape')&&!e.repeat)go()});
+addEventListener('keydown',e=>{if(mode==='play'){if(MAP[e.code]){e.preventDefault();if(!e.repeat){held.add(e.code);sync()}}else if(e.code==='KeyP'||e.code==='Escape')pause()}else if(mode==='pause'&&$('home').hidden&&(e.code==='KeyP'||e.code==='Escape')&&!e.repeat)go()});
 addEventListener('keyup',e=>{if(held.delete(e.code))sync()});
 addEventListener('blur',()=>release());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
